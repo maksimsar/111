@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Экономический анализ — Шпаргалка к контрольной</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --card: #1a1d27;
+  --accent: #6c5ce7;
+  --accent2: #00cec9;
+  --accent3: #fd79a8;
+  --accent4: #fdcb6e;
+  --text: #dfe6e9;
+  --muted: #636e72;
+  --border: #2d3436;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'Nunito',sans-serif; line-height:1.6; padding:20px; }
+h1 { font-size:2rem; font-weight:900; text-align:center; margin:20px 0 8px; background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.subtitle { text-align:center; color:var(--muted); margin-bottom:24px; font-size:0.95rem; }
+.tabs { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:24px; position:sticky; top:0; z-index:10; background:var(--bg); padding:12px 0; }
+.tab { padding:8px 16px; border-radius:20px; border:1px solid var(--border); background:var(--card); cursor:pointer; font-size:0.85rem; font-family:'Nunito',sans-serif; color:var(--text); transition:all .2s; }
+.tab:hover { border-color:var(--accent); }
+.tab.active { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+.section { display:none; }
+.section.active { display:block; }
+.card { background:var(--card); border-radius:14px; padding:20px; margin-bottom:16px; border-left:4px solid var(--accent); }
+.card h2 { font-size:1.15rem; font-weight:900; color:var(--accent2); margin-bottom:10px; }
+.card h3 { font-size:1rem; font-weight:700; color:var(--accent3); margin:14px 0 6px; }
+.formula { background:#12131a; border:1px solid var(--border); border-radius:8px; padding:12px 16px; margin:8px 0; font-family:'JetBrains Mono',monospace; font-size:0.9rem; color:var(--accent4); overflow-x:auto; }
+.example { background:#0d2137; border:1px solid #1e3a5f; border-radius:8px; padding:12px 16px; margin:8px 0; font-size:0.9rem; }
+.example strong { color:var(--accent2); }
+.tip { background:#1a0d2e; border:1px solid #3d1f6d; border-radius:8px; padding:10px 14px; margin:8px 0; font-size:0.85rem; }
+.tip::before { content:'💡 '; }
+.step { display:flex; gap:10px; margin:6px 0; }
+.step-num { min-width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:0.8rem; flex-shrink:0; }
+.step-text { font-size:0.9rem; }
+table { width:100%; border-collapse:collapse; margin:10px 0; font-size:0.85rem; }
+th { background:var(--accent); color:#fff; padding:8px 10px; text-align:left; }
+td { padding:6px 10px; border-bottom:1px solid var(--border); }
+tr:nth-child(even) td { background:rgba(108,92,231,0.05); }
+.highlight { color:var(--accent4); font-weight:700; }
+.tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:0.75rem; font-weight:700; margin-right:4px; }
+.tag-sem { background:var(--accent); color:#fff; }
+.tag-freq { background:var(--accent3); color:#fff; }
+</style>
+</head>
+<body>
+
+<h1>ЭКОНОМИЧЕСКИЙ АНАЛИЗ</h1>
+<p class="subtitle">Шпаргалка 80/20 — всё для контрольной за 1 час</p>
+
+<div class="tabs" id="tabs">
+  <div class="tab active" data-tab="overview">🎯 Обзор</div>
+  <div class="tab" data-tab="factor">📊 Факторный анализ</div>
+  <div class="tab" data-tab="fin">💰 Фин. отчётность</div>
+  <div class="tab" data-tab="index">📈 Индексный метод</div>
+  <div class="tab" data-tab="rating">⭐ Рейтинг & Ряды</div>
+  <div class="tab" data-tab="product">🏭 Продукция</div>
+  <div class="tab" data-tab="regress">📉 Регрессия</div>
+</div>
+
+<!-- ==================== ОБЗОР ==================== -->
+<div class="section active" id="overview">
+  <div class="card">
+    <h2>Карта типов задач (что будет на контрольной)</h2>
+    <table>
+      <tr><th>Тип задачи</th><th>Семинары</th><th>Частота</th><th>Приоритет</th></tr>
+      <tr><td>Факторный анализ (цепные подстановки, абс. разницы, лог.)</td><td>4-5</td><td><span class="tag tag-freq">Очень высокая</span></td><td>⭐⭐⭐</td></tr>
+      <tr><td>Баланс, ОФР, ОДДС — составить/проверить</td><td>2</td><td><span class="tag tag-freq">Высокая</span></td><td>⭐⭐⭐</td></tr>
+      <tr><td>Индексный метод (∑Q·P)</td><td>1, 4-5</td><td><span class="tag tag-freq">Высокая</span></td><td>⭐⭐⭐</td></tr>
+      <tr><td>Анализ ОФ, рентабельности, ROA</td><td>3, 4-5</td><td><span class="tag tag-freq">Высокая</span></td><td>⭐⭐</td></tr>
+      <tr><td>Рейтинг организаций (таксонометрический метод)</td><td>3</td><td><span class="tag tag-freq">Средняя</span></td><td>⭐⭐</td></tr>
+      <tr><td>Анализ ассортимента, ритмичности, качества</td><td>7</td><td><span class="tag tag-freq">Средняя</span></td><td>⭐⭐</td></tr>
+      <tr><td>Регрессионный анализ (y = a₀ + a₁x)</td><td>6</td><td><span class="tag tag-freq">Средняя</span></td><td>⭐</td></tr>
+      <tr><td>Темпы роста (базисные/цепные)</td><td>3</td><td><span class="tag tag-freq">Низкая</span></td><td>⭐</td></tr>
+    </table>
+    <div class="tip">Фокус: если знаешь факторный анализ + индексный метод + финотчётность — это 80% успеха.</div>
+  </div>
+</div>
+
+<!-- ==================== ФАКТОРНЫЙ АНАЛИЗ ==================== -->
+<div class="section" id="factor">
+
+  <div class="card">
+    <h2>1. Метод цепных подстановок</h2>
+    <p>Самый частый тип задач! Модель: y = a · b · c (мультипликативная)</p>
+    
+    <h3>Алгоритм (запомни порядок!)</h3>
+    <div class="step"><div class="step-num">1</div><div class="step-text">Запиши модель: <strong>F = k · t · a</strong> (пример: фонд рабочего времени)</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text"><strong>F₀</strong> = k₀ · t₀ · a₀ (всё плановое)</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Fусл₁</strong> = <span class="highlight">k₁</span> · t₀ · a₀ (меняем ПЕРВЫЙ фактор на факт)</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Fусл₂</strong> = k₁ · <span class="highlight">t₁</span> · a₀ (меняем ВТОРОЙ)</div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-text"><strong>F₁</strong> = k₁ · t₁ · <span class="highlight">a₁</span> (всё фактическое)</div></div>
+    <div class="step"><div class="step-num">6</div><div class="step-text">Влияние каждого фактора = разница смежных подстановок</div></div>
+
+    <div class="formula">
+      ∆F(k) = Fусл₁ − F₀<br>
+      ∆F(t) = Fусл₂ − Fусл₁<br>
+      ∆F(a) = F₁ − Fусл₂<br>
+      <br>
+      Проверка: ∆F(k) + ∆F(t) + ∆F(a) = F₁ − F₀
+    </div>
+
+    <div class="example">
+      <strong>Пример (Семинар 4-5, Задание 3):</strong><br>
+      F = k · t · a (фонд рабочего времени)<br>
+      План: 40 · 8 · 230 = 73 600 | Факт: 45 · 7.85 · 210 = 74 182.5<br>
+      Fусл₁ = 45·8·230 = 82 800 → ∆F(k) = +9 200<br>
+      Fусл₂ = 45·7.85·230 = 81 247.5 → ∆F(t) = −1 552.5<br>
+      F₁ = 74 182.5 → ∆F(a) = −7 065<br>
+      Проверка: 9200 − 1552.5 − 7065 = 582.5 ✓
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Метод абсолютных разниц</h2>
+    <p>Быстрее цепных подстановок! Для модели y = a · b · c:</p>
+    <div class="formula">
+      ∆y(a) = ∆a · b₀ · c₀<br>
+      ∆y(b) = a₁ · ∆b · c₀<br>
+      ∆y(c) = a₁ · b₁ · ∆c
+    </div>
+    <div class="tip">Правило: слева от изменяемого фактора — фактические (с индексом 1), справа — плановые (с индексом 0).</div>
+    
+    <div class="example">
+      <strong>Пример (Семинар 4-5, Задание 5):</strong><br>
+      Птр = Фв · Да · Фо (производительность труда)<br>
+      ∆Птр(Фв) = ∆Фв · Да₀ · Фо₀ = 0.186 · 0.580 · 2.716 = +0.294<br>
+      ∆Птр(Да) = Фв₁ · ∆Да · Фо₀ = 25.686 · (−0.054) · 2.716 = −3.745<br>
+      ∆Птр(Фо) = Фв₁ · Да₁ · ∆Фо = 25.686 · 0.527 · 0.385 = +5.212
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Метод относительных разниц (мультипликативная модель)</h2>
+    <p>Для модели В = ЧП · ДР · ГВ, когда даны темпы изменения:</p>
+    <div class="formula">
+      ∆В(ЧП) = В₀ · Темп прироста(ЧП)<br>
+      ∆В(ДР) = (В₀ + ∆В(ЧП)) · Темп прироста(ДР)<br>
+      ∆В(ГВ) = (В₀ + ∆В(ЧП) + ∆В(ДР)) · Темп прироста(ГВ)
+    </div>
+    <div class="example">
+      <strong>Пример (Семинар 4-5, Задание 4):</strong><br>
+      Темпы: ЧП = −0.132, ДР = −0.044, ГВ = +0.019<br>
+      ∆В(ЧП) = В₀ · (−0.132) = −7 094.6<br>
+      ∆В(ДР) = (В₀ − 7094.6) · (−0.044) = −2 052.7<br>
+      ∆В(ГВ) = (…) · 0.019 = +847.4
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. Метод пропорционального деления (аддитивная модель)</h2>
+    <p>Для ROA = NPM · ДОА · Коб (логарифмический / интегральный)</p>
+    <div class="formula">
+      Интегральный метод (Семинар 4-5, Задание 10):<br><br>
+      ∆ROA(NPM) = ½·∆NPM·(ДОА₀·Коб₁ + ДОА₁·Коб₀) + ⅓·∆NPM·∆ДОА·∆Коб<br>
+      ∆ROA(ДОА) = ½·∆ДОА·(NPM₀·Коб₁ + NPM₁·Коб₀) + ⅓·∆NPM·∆ДОА·∆Коб<br>
+      ∆ROA(Коб) = ½·∆Коб·(ДОА₀·NPM₁ + ДОА₁·NPM₀) + ⅓·∆NPM·∆ДОА·∆Коб
+    </div>
+    <div class="tip">Обрати внимание: третье слагаемое (⅓·∆·∆·∆) одинаковое у всех трёх факторов — так неразложимый остаток делится поровну.</div>
+  </div>
+
+  <div class="card">
+    <h2>5. Факторный анализ КТЛ (смешанная модель)</h2>
+    <div class="formula">
+      КТЛ = (ИК − ВА + КО) / КО<br><br>
+      КТЛ₀ = (ИК₀ − ВА₀ + КО₀)/КО₀<br>
+      КТЛусл₁ = (ИК₁ − ВА₀ + КО₀)/КО₀  → ∆КТЛ(ИК)<br>
+      КТЛусл₂ = (ИК₁ − ВА₁ + КО₀)/КО₀  → ∆КТЛ(ВА)<br>
+      КТЛ₁ = (ИК₁ − ВА₁ + КО₁)/КО₁      → ∆КТЛ(КО)
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>6. Факторный анализ фондоотдачи (5 факторов)</h2>
+    <div class="formula">
+      Фо = (Да · Ксм · П · ЧВ) / Са<br><br>
+      Фо₀ → Фо_усл1(Да₁) → Фо_усл2(Са₁) → Фо_усл3(Ксм₁) → Фо_усл4(П₁) → Фо₁(ЧВ₁)<br>
+      <br>
+      Влияние = каждая следующая минус предыдущая
+    </div>
+    <div class="tip">Внимание на порядок подстановки! В задании 9 он: Да → Са → Ксм → П → ЧВ</div>
+  </div>
+</div>
+
+<!-- ==================== ФИНАНСОВАЯ ОТЧЁТНОСТЬ ==================== -->
+<div class="section" id="fin">
+
+  <div class="card">
+    <h2>Три отчёта — три взгляда на компанию</h2>
+    <table>
+      <tr><th>Отчёт</th><th>Что показывает</th><th>Ключевое</th></tr>
+      <tr><td>Баланс</td><td>Активы = Пассивы (фотография на дату)</td><td>АКТИВ = ПАССИВ</td></tr>
+      <tr><td>ОФР (отчёт о финанс. результатах)</td><td>Доходы − Расходы = Прибыль (за период)</td><td>Выручка → Чистая прибыль</td></tr>
+      <tr><td>ОДДС (движение ден. средств)</td><td>Потоки денег: операционные, инвестиционные, финансовые</td><td>ДП нач + Совокупный ДП = ДП кон</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Структура ОФР (запомни цепочку!)</h2>
+    <div class="formula">
+      Выручка<br>
+      − Себестоимость (сырьё, зарплата произв., аренда, комм.услуги, амортизация)<br>
+      = <span style="color:var(--accent2)">Валовая прибыль</span><br>
+      − Управленческие расходы<br>
+      − Коммерческие расходы<br>
+      = <span style="color:var(--accent2)">Прибыль от продаж</span><br>
+      − Проценты к уплате<br>
+      = <span style="color:var(--accent2)">Прибыль до налогообложения</span><br>
+      − Налог на прибыль (20%)<br>
+      = <span style="color:var(--accent3)">Чистая прибыль</span><br>
+      − Дивиденды<br>
+      = Нераспределённая прибыль (→ в баланс)
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Структура ОДДС</h2>
+    <div class="formula">
+      <strong>Операционная деятельность:</strong><br>
+      + Поступления от продаж<br>
+      − Оплата сырья, труда, аренды, коммуналки, рекламы, налога<br>
+      = Итого ДП от операционной деятельности<br><br>
+      
+      <strong>Инвестиционная деятельность:</strong><br>
+      − Покупка основных средств<br>
+      = Итого ДП от инвестиционной деятельности<br><br>
+      
+      <strong>Финансовая деятельность:</strong><br>
+      − Оплата процентов<br>
+      − Оплата тела долга<br>
+      − Выплата дивидендов<br>
+      = Итого ДП от финансовой деятельности<br><br>
+      
+      <span style="color:var(--accent3)">Совокупный ДП = ОП + ИП + ФП</span><br>
+      ДП на конец = ДП на начало + Совокупный ДП
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Ключевые показатели анализа (Семинар 3)</h2>
+    <div class="formula">
+      Абсолютное отклонение = Факт − План (или Год Б − Год А)<br>
+      Темп роста = (Год Б / Год А) · 100%<br>
+      Темп прироста = Темп роста − 100%
+    </div>
+    <table>
+      <tr><th>Показатель</th><th>Формула</th></tr>
+      <tr><td>Среднегодовая стоимость ОС</td><td>(ОС на I кв + ОС на II кв + ... + ОС на I кв сл.года) / 4</td></tr>
+      <tr><td>Структура ОС</td><td>Вид ОС / Итого ОС · 100%</td></tr>
+      <tr><td>Коэфф. обновления</td><td>Поступило / На конец года</td></tr>
+      <tr><td>Коэфф. выбытия</td><td>Выбыло / На начало года</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Составление баланса из оборотов (Семинар 2, Задание 2)</h2>
+    <div class="tip">Каждая строка баланса: Сальдо нач. + Обороты по Дт − Обороты по Кт = Сальдо кон.<br>
+    Нужно понимать экономический смысл операций (закупка сырья, продажа, начисление зарплаты и т.д.)</div>
+  </div>
+</div>
+
+<!-- ==================== ИНДЕКСНЫЙ МЕТОД ==================== -->
+<div class="section" id="index">
+
+  <div class="card">
+    <h2>Индексный метод (главные формулы)</h2>
+    <p>Выручка = ∑Q · P (количество × цена)</p>
+    <div class="formula">
+      Индекс количества: I(Q) = ∑Q₁·P₀ / ∑Q₀·P₀<br>
+      Индекс цен: I(P) = ∑Q₁·P₁ / ∑Q₁·P₀<br><br>
+      Абсолютное изменение выручки за счёт Q = ∑Q₁·P₀ − ∑Q₀·P₀<br>
+      Абсолютное изменение выручки за счёт P = ∑Q₁·P₁ − ∑Q₁·P₀<br><br>
+      Проверка: ∆В(Q) + ∆В(P) = В₁ − В₀
+    </div>
+
+    <div class="example">
+      <strong>Пример (Семинар 4-5, Задание 8):</strong><br>
+      Товары А, В, С с плановыми/фактическими Q и P.<br>
+      ∑Q₁P₁ = 27·34 + 40·20 + 12·18 = 1934<br>
+      ∑Q₁P₀ = 27·32 + 40·15 + 12·14 = 1632<br>
+      ∑Q₀P₀ = 25·32 + 40·15 + 20·14 = 1680<br>
+      ∆В(Q) = 1632 − 1680 = −48<br>
+      ∆В(P) = 1934 − 1632 = +302<br>
+      Итого: −48 + 302 = +254 ✓
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Кратная модель: К = Р / УР</h2>
+    <div class="formula">
+      ∆К(Р) = Р₁/УР₀ − Р₀/УР₀  (влияние расхода материала)<br>
+      ∆К(УР) = Р₁/УР₁ − Р₁/УР₀  (влияние удельного расхода)
+    </div>
+    <div class="example">
+      <strong>Пример (Семинар 4-5, Задание 7):</strong><br>
+      Р₀=3360, Р₁=4000, УР₀=12, УР₁=10<br>
+      ∆К(Р) = 4000/12 − 3360/12 = 333.3 − 280 = +53.3<br>
+      ∆К(УР) = 4000/10 − 4000/12 = 400 − 333.3 = +66.7
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Средние показатели (Семинар 1)</h2>
+    <div class="formula">
+      Средняя цена = ∑(Qi · Pi) / ∑Qi<br>
+      Средняя себестоимость = ∑(Qi · Ci) / ∑Qi<br>
+      Средняя рентабельность = (Средняя цена − Средняя себестоимость) / Средняя себестоимость · 100%
+    </div>
+  </div>
+</div>
+
+<!-- ==================== РЕЙТИНГ & РЯДЫ ==================== -->
+<div class="section" id="rating">
+
+  <div class="card">
+    <h2>Таксонометрический метод рейтинга (Семинар 3, Задание 4)</h2>
+
+    <div class="step"><div class="step-num">1</div><div class="step-text">Составь матрицу показателей организаций</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Стандартизация:</strong> каждый показатель → ранг (1 = лучший, n = худший). Если показатель «больше — лучше» (рентабельность), ранг 1 = max. Если «меньше — лучше» (отходы), ранг 1 = min.</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Взвешенный балл:</strong> для каждой организации — сумма (ранг · вес)</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-text">Кто набрал <span class="highlight">наименьшую сумму</span> — тот лучший</div></div>
+
+    <div class="tip">Весовые коэффициенты даны в задаче (например: 0.3, 0.2, 0.3, 0.1, 0.1). Не забудь их!</div>
+  </div>
+
+  <div class="card">
+    <h2>Метод суммы мест</h2>
+    <div class="formula">
+      Для каждого показателя — присвоить ранговое место (1, 2, 3...)<br>
+      Итоговый балл = сумма рангов по всем показателям<br>
+      Лучшая компания = наименьшая сумма
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Темпы роста — базисные и цепные (Семинар 3, Задание 3)</h2>
+    <div class="formula">
+      Базисный темп роста = (Значение текущего года / Значение базового года) · 100%<br>
+      Цепной темп роста = (Значение текущего года / Значение предыдущего года) · 100%
+    </div>
+    <div class="example">
+      Товарная продукция: 11.5 → 11.3 → 9.9 → 10.4<br>
+      Базисный (к 20X1): 100, 98.3, 86.1, 90.4<br>
+      Цепной: —, 98.3, 87.6, 105.1
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Финансовые потоки: расчёт оборачиваемости (Семинар 3, Задание 5)</h2>
+    <div class="formula">
+      Запасы = 14 000, Дебиторы = 30 100, Кредиторы = 12 600<br>
+      Операционный цикл = Период оборота запасов + Период оборота дебиторки<br>
+      Финансовый цикл = Операционный цикл − Период оборота кредиторки
+    </div>
+  </div>
+</div>
+
+<!-- ==================== АНАЛИЗ ПРОДУКЦИИ ==================== -->
+<div class="section" id="product">
+
+  <div class="card">
+    <h2>Выполнение плана по ассортименту (Семинар 7)</h2>
+    <h3>Три метода:</h3>
+    <table>
+      <tr><th>Метод</th><th>Формула</th><th>Пример</th></tr>
+      <tr><td>Наименьшего %</td><td>Минимальный % выполнения среди всех изделий</td><td>min(104.2%, 98.2%, 102.6%, 100%) = <strong>98.2%</strong></td></tr>
+      <tr><td>Ассортиментных позиций</td><td>Доля позиций, где план выполнен (≥100%)</td><td>3 из 4 = <strong>75%</strong></td></tr>
+      <tr><td>Среднего %</td><td>∑(Факт в пределах плана) / ∑План</td><td>728/730 = <strong>99.7%</strong></td></tr>
+    </table>
+    <div class="tip">"Факт в пределах плана" = min(Факт, План) для каждой позиции</div>
+  </div>
+
+  <div class="card">
+    <h2>Коэффициент ритмичности (Семинар 7, Задание 2)</h2>
+    <div class="formula">
+      К_ритм = ∑(Факт в пределах плана по декадам) / ∑План по декадам<br><br>
+      Коэффициент вариации = СКО / X̄_план<br>
+      СКО = √(∑(Xi_факт − X̄_план)² / n)
+    </div>
+    <div class="example">
+      Декады: План 1452, 1502, 1590. Факт 1200, 1500, 1700.<br>
+      Факт в пределах: 1200, 1500, 1590 → Сумма = 4290<br>
+      К_ритм = 4290 / 4544 = 0.953
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Выполнение договорных обязательств (Семинар 7, Задание 3)</h2>
+    <div class="formula">
+      Отгружено без нарушений = Факт − Нарушения<br>
+      В пределах плана = min(Без нарушений, План)<br>
+      К_договоров = ∑(В пределах плана) / ∑План
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Коэффициент сортности (Семинар 7, Задание 8)</h2>
+    <div class="formula">
+      К_сортности = ∑(Qi · Pi) / ∑(Qi · P₁сорта)<br><br>
+      Индекс качества = К_сортности_факт / К_сортности_план<br>
+      Средняя цена = ∑(Qi · Pi) / ∑Qi
+    </div>
+    <div class="example">
+      План: (10.8·40 + 16.5·30 + 10.4·15) / (10.8·40 + 16.5·40 + 10.4·40)<br>
+      = 1083 / 1508 = 0.718<br>
+      Факт: 1094 / 1488 = 0.735<br>
+      Индекс качества = 0.735 / 0.718 = 1.024
+    </div>
+  </div>
+</div>
+
+<!-- ==================== РЕГРЕССИЯ ==================== -->
+<div class="section" id="regress">
+
+  <div class="card">
+    <h2>Линейная регрессия: y = a₀ + a₁·x (Семинар 6)</h2>
+    <div class="formula">
+      a₁ = (x̄ȳ − x̄·ȳ) / (x̄² − x̄²)  или  a₁ = ∑(xi−x̄)(yi−ȳ) / ∑(xi−x̄)²<br>
+      a₀ = ȳ − a₁·x̄<br><br>
+      Коэффициент корреляции r = a₁ · (СКО_x / СКО_y)<br>
+      r близок к 1 → сильная связь
+    </div>
+    <div class="example">
+      <strong>Пример (Семинар 6, Задание 1):</strong><br>
+      x = год (1..10), y = объём продаж<br>
+      x̄ = 5.5, ȳ = 30.8<br>
+      a₁ = 2.533, a₀ = 16.867<br>
+      → y = 16.87 + 2.53·x<br>
+      Прогноз на 11-й год: 16.87 + 2.53·11 = 44.7<br>
+      r = 0.996 (очень сильная связь)
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Алгоритм расчёта (если на контрольной)</h2>
+    <div class="step"><div class="step-num">1</div><div class="step-text">Посчитай x̄ (среднее x) и ȳ (среднее y)</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text">Посчитай ∑x², ∑y², ∑xy</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text">a₁ = (∑xy/n − x̄·ȳ) / (∑x²/n − x̄²)</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-text">a₀ = ȳ − a₁·x̄</div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-text">Подставляй x для прогноза</div></div>
+    <div class="tip">На калькуляторе: главное не перепутать ∑xy/n с (∑x)(∑y)/n² — это разные вещи!</div>
+  </div>
+</div>
+
+<script>
+const tabs = document.querySelectorAll('.tab');
+const sections = document.querySelectorAll('.section');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    sections.forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
